@@ -32,7 +32,7 @@ import lombok.Setter;
 public class AppUser {
     //Definición de campos con sus atributos y validaciones (incluyendo mensajes de error)
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY) //IDentity significa autoincremental
     private Long id;
 
     @NotBlank(message = "El nombre de usuario es obligatorio")
@@ -53,7 +53,7 @@ public class AppUser {
     private boolean enabled = true;
 
     @ManyToMany(fetch = FetchType.LAZY)
-    @JoinTable(
+    @JoinTable(//Relacion con tabla intermedia entre usuario y roles
         name = "user_roles",
         joinColumns = @JoinColumn(name = "user_id"),
         inverseJoinColumns = @JoinColumn(name = "role_id")
