@@ -76,4 +76,13 @@ public class Product {
 
     @OneToMany(mappedBy = "product", fetch = FetchType.LAZY)
     private List<OrderItem> orderItems = new ArrayList<>();
+
+    public Product(String name, String description, BigDecimal price, Integer stock, Category category, Brand brand) {
+        this.name = name;
+        this.description = description;
+        this.price = price;
+        this.stock = stock;
+        this.category = category;
+        this.brand = brand;
+    }
 }

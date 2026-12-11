@@ -31,4 +31,9 @@ public class Category {
 
     @OneToMany(mappedBy = "category", fetch = FetchType.LAZY)
     private List<Product> products = new ArrayList<>();
+
+    public Category(String name, String description) {
+        this.name = name;
+        this.description = description;
+    }
 }

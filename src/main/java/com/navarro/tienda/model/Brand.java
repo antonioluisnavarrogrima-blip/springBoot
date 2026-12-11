@@ -32,4 +32,9 @@ public class Brand {
 
     @OneToMany(mappedBy = "brand", fetch = FetchType.LAZY)
     private List<Product> products = new ArrayList<>();
+
+    public Brand(String name, String country) {
+        this.name = name;
+        this.country = country;
+    }
 }

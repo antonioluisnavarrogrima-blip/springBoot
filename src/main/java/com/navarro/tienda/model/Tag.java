@@ -28,4 +28,8 @@ public class Tag {
 
     @ManyToMany(mappedBy = "tags", fetch = FetchType.LAZY)
     private Set<Product> products = new HashSet<>(); //Evita duplicados mediante un conjunto sin índice
+
+    public Tag(String name) {
+        this.name = name;
+    }
 }

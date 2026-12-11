@@ -37,6 +37,15 @@ public class Order {
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<OrderItem> items = new ArrayList<>();
 
+    public Order(AppUser user) {
+        this.user = user;
+    }
+
+    public Order(AppUser user, OrderStatus status) {
+        this.user = user;
+        this.status = status;
+    }
+
     @Transient
     public BigDecimal getTotal() {
         return items.stream()
